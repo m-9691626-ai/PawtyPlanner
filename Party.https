@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pawty Planner Malaysia — Pet Event Planning, Door Gifts & Pawty Club</title>
+<style>
+:root {
+--bg: #fdfaf5;
+--surface: #ffffff;
+--surface-soft: #fff4ea;
+--ink: #241b16;
+--muted: #67584e;
+--brand: #d95d39;
+--brand-dark: #b34627;
+--accent: #2d7a6d;
+--accent-soft: #e6f3f0;
+--gold: #c98a1c;
+--gold-soft: #fdf4df;
+--border: #eadfd4;
+--shadow: 0 10px 28px rgba(36, 27, 22, 0.06);
+--radius: 16px;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.55;
+}
+
+.container {
+width: min(1140px, 92%);
+margin: 0 auto;
+}
+
+/* Header & Nav */
+header {
+position: sticky;
+top: 0;
+z-index: 30;
+background: rgba(253, 250, 245, 0.92);
+backdrop-filter: blur(8px);
+border-bottom: 1px solid var(--border);
+}
+
+.nav-wrap {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+padding: 14px 0;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+font-weight: 800;
+font-size: 1.15rem;
+color: var(--ink);
+text-decoration: none;
+}
+
+.brand-badge {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+background: var(--brand);
+color: #fff;
+display: grid;
+place-items: center;
+font-size: 1.1rem;
+}
+
+nav {
+display: flex;
+flex-wrap: wrap;
+gap: 18px;
+font-size: 0.92rem;
+font-weight: 600;
+}
+
+nav a {
+color: var(--muted);
+text-decoration: none;
+}
+
+nav a:hover {
+color: var(--brand);
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+border: 0;
+border-radius: 12px;
+padding: 11px 18px;
+font-size: 0.94rem;
+font-weight: 700;
+cursor: pointer;
+text-decoration: none;
+transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn:active {
+transform: scale(0.98);
+}
+
+.btn-primary {
+background: var(--brand);
+color: #fff;
+}
+
+.btn-primary:hover {
+background: var(--brand-dark);
+}
+
+.btn-secondary {
+background: var(--surface-soft);
+color: var(--ink);
+border: 1px solid var(--border);
+}
+
+.btn-accent {
+background: var(--accent);
+color: #fff;
+}
+
+.btn-sm {
+padding: 8px 13px;
+font-size: 0.85rem;
+border-radius: 10px;
+}
+
+/* Hero */
+.hero {
+padding: 46px 0 36px;
+}
+
+.hero-grid {
+display: grid;
+grid-template-columns: 1.25fr 0.85fr;
+gap: 28px;
+align-items: center;
+}
+
+.eyebrow {
+display: inline-block;
+background: var(--accent-soft);
+color: var(--accent);
+font-weight: 700;
+font-size: 0.82rem;
+padding: 5px 12px;
+border-radius: 999px;
+margin-bottom: 12px;
+}
+
+h1 {
+font-size: clamp(2rem, 4vw, 3rem);
+line-height: 1.15;
+letter-spacing: -0.02em;
+margin-bottom: 14px;
+}
+
+.hero p {
+color: var(--muted);
+font-size: 1.02rem;
+margin-bottom: 20px;
+}
+
+.hero-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 16px;
+}
+
+.note-box {
+background: var(--surface);
+border: 1px solid var(--border);
+border-left: 4px solid var(--accent);
+border-radius: 12px;
+padding: 12px 14px;
+font-size: 0.88rem;
+color: var(--muted);
+}
+
+.hero-card {
+background: linear-gradient(155deg, #fff4ea 0%, #ffffff 70%);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 22px;
+box-shadow: var(--shadow);
+}
+
+.hero-card h3 {
+font-size: 1.05rem;
+margin-bottom: 10px;
+}
+
+.mini-list {
+list-style: none;
+display: grid;
+gap: 10px;
+font-size: 0.9rem;
+}
+
+.mini-list li {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px 12px;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 10px;
+font-weight: 600;
+}
+
+.price-tag {
+color: var(--brand);
+font-weight: 800;
+}
+
+/* Sections */
+section {
+padding: 44px 0;
+}
+
+.section-head {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: flex-end;
+gap: 14px;
+margin-bottom: 24px;
+}
+
+.section-head h2 {
+font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+letter-spacing: -0.015em;
+}
+
+.section-head p {
+color: var(--muted);
+max-width: 580px;
+font-size: 0.95rem;
+}
+
+.grid-3 {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 22px;
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 16px;
+}
+
+.card.popular {
+border: 2px solid var(--brand);
+}
+
+.pill {
+display: inline-block;
+font-size: 0.76rem;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 999px;
+background: var(--surface-soft);
+color: var(--brand-dark);
+margin-bottom: 8px;
+}
+
+.pill.gold {
+background: var(--gold-soft);
+color: #8c5d09;
+}
+
+.pill.teal {
+background: var(--accent-soft);
+color: var(--accent);
+}
+
+.card-title {
+font-size: 1.25rem;
+font-weight: 800;
+margin-bottom: 4px;
+}
+
+.card-sub {
+color: var(--muted);
+font-size: 0.88rem;
+margin-bottom: 12px;
+}
+
+.price-big {
+font-size: 1.75rem;
+font-weight: 800;
+color: var(--brand);
+margin-bottom: 12px;
+}
+
+.price-big span {
+font-size: 0.88rem;
+font-weight: 600;
+color: var(--muted);
+}
+
+.feature-list {
+list-style: none;
+display: grid;
+gap: 7px;
+font-size: 0.9rem;
+color: var(--ink);
+}
+
+.feature-list li::before {
+content: "✓ ";
+color: var(--accent);
+font-weight: 800;
+}
+
+.segmented {
+display: inline-flex;
+background: var(--surface-soft);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 3px;
+margin-bottom: 12px;
+}
+
+.segmented button {
+border: 0;
+background: transparent;
+padding: 6px 10px;
+border-radius: 8px;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--muted);
+cursor: pointer;
+}
+
+.segmented button.active {
+background: var(--brand);
+color: #fff;
+}
+
+/* Digital Loyalty Card Preview */
+.loyalty-card {
+background: linear-gradient(135deg, #241b16 0%, #4b2d22 55%, #8f4628 100%);
+color: #fff;
+border-radius: var(--radius);
+padding: 22px;
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 18px;
+min-height: 250px;
+}
+
+.loyalty-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 12px;
+}
+
+.loyalty-tier {
+font-size: 0.78rem;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px 10px;
+border-radius: 999px;
+font-weight: 700;
+}
+
+.loyalty-pet {
+font-size: 1.4rem;
+font-weight: 800;
+margin-top: 4px;
+}
+
+.loyalty-meta {
+font-size: 0.85rem;
+opacity: 0.88;
+}
+
+.stamps {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.stamp {
+width: 34px;
+height: 34px;
+border-radius: 50%;
+border: 1px dashed rgba(255, 255, 255, 0.5);
+display: grid;
+place-items: center;
+font-size: 0.85rem;
+font-weight: 700;
+}
+
+.stamp.filled {
+background: #f5b942;
+color: #241b16;
+border-style: solid;
+}
+
+/* Forms & Estimator */
+.form-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+}
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.field.full {
+grid-column: 1 / -1;
+}
+
+label {
+font-size: 0.84rem;
+font-weight: 700;
+color: var(--ink);
+}
+
+input, select, textarea {
+width: 100%;
+padding: 10px 12px;
+border-radius: 10px;
+border: 1px solid #d7c7b8;
+background: #fff;
+color: var(--ink);
+font-size: 0.92rem;
+font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+outline: 2px solid var(--brand);
+border-color: var(--brand);
+}
+
+.quote-summary {
+background: var(--surface-soft);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 16px;
+display: grid;
+gap: 8px;
+font-size: 0.92rem;
+}
+
+.quote-row {
+display: flex;
+justify-content: space-between;
+gap: 12px;
+}
+
+.quote-total {
+display: flex;
+justify-content: space-between;
+font-size: 1.2rem;
+font-weight: 800;
+color: var(--brand);
+padding-top: 10px;
+border-top: 1px dashed #d7c7b8;
+}
+
+.output-box {
+width: 100%;
+min-height: 150px;
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+font-size: 0.82rem;
+background: #fff;
+}
+
+.status-msg {
+font-size: 0.84rem;
+font-weight: 700;
+color: var(--accent);
+min-height: 20px;
+}
+
+footer {
+border-top: 1px solid var(--border);
+padding: 28px 0 40px;
+color: var(--muted);
+font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+.hero-grid,
+.grid-3,
+.grid-2 {
+grid-template-columns: 1fr;
+}
+nav {
+display: none;
+}
+}
+
+@media (max-width: 600px) {
+.form-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav-wrap">
+<a class="brand" href="#">
+<span class="brand-badge">🐾</span>
+<span>Pawty Planner MY</span>
+</a>
+<nav>
+<a href="#packages">Packages</a>
+<a href="#door-gifts">Door Gifts</a>
+<a href="#decor">Decor</a>
+<a href="#pawty-club">Pawty Club</a>
+<a href="#estimator">Quote Builder</a>
+</nav>
+<a class="btn btn-primary btn-sm" href="#estimator">Get Quote</a>
+</div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">Small Event Planning • Malaysia</span>
+<h1>Tailored Pawties for Dogs, Cats & Their Humans</h1>
+<p>
+From cosy home celebrations to full-service themed parties with custom door gifts,
+pet-safe decor, and our digital <strong>Pawty Club</strong> loyalty programme.
+</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#packages">View Packages</a>
+<a class="btn btn-secondary" href="#pawty-club">Join Pawty Club</a>
+</div>
+<div class="note-box">
+<strong>Pricing Note:</strong> Listed rates are starting prices for a small event-planning
+service in Malaysia. Final quotes depend on venue location, number of pets/guests, and
+custom materials required.
+</div>
+</div>
+
+<div class="hero-card">
+<h3>Quick Package Snapshot</h3>
+<ul class="mini-list">
+<li><span>Package 1: Mini Pawty</span><span class="price-tag">From RM199</span></li>
+<li><span>Package 2: Happy Pawty</span><span class="price-tag">From RM399</span></li>
+<li><span>Package 3: Luxury Pawty</span><span class="price-tag">From RM899 / RM1,099</span></li>
+<li><span>Extra Door Gift Add-Ons</span><span class="price-tag">RM10–RM12 / pack</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Packages -->
+<section id="packages">
+<div class="container">
+<div class="section-head">
+<div>
+<span class="pill">Packages & Pricing</span>
+<h2>Three Tiers Built for Every Celebration</h2>
+<p>Choose a home-friendly setup, our popular all-round party, or a full-service luxury pawty with door gifts.</p>
+</div>
+</div>
+
+<div class="grid-3">
+<!-- Package 1 -->
+<article class="card">
+<div>
+<span class="pill teal">Package 1</span>
+<div class="card-title">Mini Pawty</div>
+<div class="card-sub">For small celebrations at home</div>
+<div class="price-big">RM199 <span>/ starting</span></div>
+<ul class="feature-list">
+<li>Simple themed decorations</li>
+<li>Pet birthday banner</li>
+<li>Pet-safe treat box</li>
+<li>Basic photo corner</li>
+</ul>
+</div>
+<button class="btn btn-secondary select-pkg-btn" data-pkg="Mini Pawty" data-price="199" data-notes="Home celebration">
+Select Mini Pawty
+</button>
+</article>
+
+<!-- Package 2 -->
+<article class="card popular">
+<div>
+<span class="pill">Package 2 • Most Popular</span>
+<div class="card-title">Happy Pawty</div>
+<div class="card-sub">Our most popular package</div>
+<div class="price-big">RM399 <span>/ starting</span></div>
+<ul class="feature-list">
+<li>Customised party theme</li>
+<li>Balloon and table decorations</li>
+<li>Pet birthday cake</li>
+<li>Party games</li>
+<li>1-hour photography session</li>
+</ul>
+</div>
+<button class="btn btn-primary select-pkg-btn" data-pkg="Happy Pawty" data-price="399" data-notes="Custom theme + 1-hr photo">
+Select Happy Pawty
+</button>
+</article>
+
+<!-- Package 3 -->
+<article class="card">
+<div>
+<span class="pill gold">Package 3 • Includes Door Gifts</span>
+<div class="card-title">Luxury Pawty</div>
+<div class="card-sub">For a fully customised celebration</div>
+<div class="segmented" role="group" aria-label="Luxury Pawty pack option">
+<button type="button" class="active" data-lux-mode="std" data-price="899" data-packs="10 Pet + 20 Human packs included">
+Standard (10 Pet / 20 Human)
+</button>
+<button type="button" data-lux-mode="full" data-price="1099" data-packs="20 Pet + 50 Human packs included">
+Full Pack (20 Pet / 50 Human)
+</button>
+</div>
+<div class="price-big" id="luxPriceDisplay">RM899 <span>/ starting</span></div>
+<ul class="feature-list" id="luxFeatures">
+<li>Premium decorations and backdrop</li>
+<li>Customised pet cake and treats</li>
+<li>Professional photography</li>
+<li>Personalised party favours & door gifts (10 Pet + 20 Human packs included)</li>
+<li>Event setup and cleanup</li>
+<li>Event coordinator</li>
+</ul>
+</div>
+<button class="btn btn-accent select-pkg-btn" id="luxSelectBtn" data-pkg="Luxury Pawty (10 Pet + 20 Human packs)" data-price="899" data-notes="Includes setup, cleanup & coordinator">
+Select Luxury Pawty
+</button>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Door Gifts -->
+<section id="door-gifts">
+<div class="container">
+<div class="section-head">
+<div>
+<span class="pill gold">Door Gifts & Add-Ons</span>
+<h2>Pet & Human Door Gifts for Package 3</h2>
+<p>Included in Luxury Pawty (10 Pet + 20 Human packs at RM899, or 20 Pet + 50 Human packs at RM1,099), with extra packs available as add-ons.</p>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<div>
+<span class="pill teal">Pet Door Gift</span>
+<div class="card-title">Pet Goodie Pack</div>
+<div class="card-sub">Wet food + customer-customised collar + pet toy</div>
+<div class="price-big">RM12 <span>/ extra add-on pack</span></div>
+<ul class="feature-list">
+<li>Pet wet food pouch/tin</li>
+<li>Customised collar (pet name / colour request)</li>
+<li>Fun pet toy</li>
+<li>Add extra packs anytime in the quote builder</li>
+</ul>
+</div>
+<button class="btn btn-secondary add-pack-btn" data-type="pet">+ Add 1 Extra Pet Pack (RM12)</button>
+</div>
+
+<div class="card">
+<div>
+<span class="pill">Human Door Gift</span>
+<div class="card-title">Human Guest Pack</div>
+<div class="card-sub">Keychain + cat-shaped biscuits</div>
+<div class="price-big">RM10 <span>/ extra add-on pack</span></div>
+<ul class="feature-list">
+<li>Cute themed keychain</li>
+<li>Cat-shaped biscuits pack</li>
+<li>Great for party guests, kids & friends</li>
+<li>Add extra packs anytime in the quote builder</li>
+</ul>
+</div>
+<button class="btn btn-secondary add-pack-btn" data-type="human">+ Add 1 Extra Human Pack (RM10)</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Decoration Suggestions -->
+<section id="decor">
+<div class="container">
+<div class="section-head">
+<div>
+<span class="pill teal">Decoration Inspiration</span>
+<h2>Pet-Safe Styling & Theme Ideas</h2>
+<p>Visual setups designed to look great in photos while keeping pets safe from loose cords, small scraps, and low-reach hazards.</p>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<div>
+<div class="card-title">Popular Pawty Themes</div>
+<ul class="feature-list" style="margin-top:10px;">
+<li><strong>Garden Picnic:</strong> Soft greens, cream accents, picnic mat, and low natural-light photo spot.</li>
+<li><strong>Bark & Bake Café:</strong> Dessert table risers, clear "For Pets" vs. "For Humans" signage, and matching tableware.</li>
+<li><strong>VIP / Rockstar Pawty:</strong> Bold color palette, name banner, and lightweight party hats or bandanas.</li>
+<li><strong>First Birthday / Gotcha Day:</strong> Milestone age number, photo prints, and coordinated backdrop arch.</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<div>
+<div class="card-title">Pet-Safe Setup Checklist</div>
+<ul class="feature-list" style="margin-top:10px;">
+<li><strong>No loose chew hazards:</strong> Keep ribbons, strings, and small props secured or out of chewing reach.</li>
+<li><strong>Popped balloon sweep:</strong> Collect balloon scraps immediately so curious pets don't swallow rubber.</li>
+<li><strong>Stable props:</strong> Anchor backdrops and treat stands so excited pets don't tip them over.</li>
+<li><strong>Hydration & food separation:</strong> Keep human snacks elevated and fresh water bowls easily accessible.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Pawty Club & Digital Loyalty Card -->
+<section id="pawty-club">
+<div class="container">
+<div class="section-head">
+<div>
+<span class="pill gold">Special Membership Programme</span>
+<h2>Pawty Club & Digital Loyalty Card</h2>
+<p>All Pawty Club members receive birthday-month discounts, exclusive access to new party themes, free personalised birthday cards, repeat-booking discounts, and priority booking during festive seasons.</p>
+</div>
+</div>
+
+<div class="grid-3" style="margin-bottom:24px;">
+<article class="card">
+<div>
+<span class="pill teal">Free Paw</span>
+<div class="card-title">Free Paw</div>
+<div class="card-sub">Digital Loyalty Card included</div>
+<div class="price-big">RM0 <span>/ free</span></div>
+<ul class="feature-list">
+<li>Digital Loyalty Card</li>
+<li>Free birthday reminders</li>
+<li>Access to all Pawty Club member perks</li>
+</ul>
+</div>
+<button class="btn btn-secondary select-club-btn" data-tier="Free Paw" data-discount="0">Preview Free Paw Card</button>
+</article>
+
+<article class="card">
+<div>
+<span class="pill">Silver Paw</span>
+<div class="card-title">Silver Paw</div>
+<div class="card-sub">For regular birthday & seasonal celebrations</div>
+<div class="price-big">RM49 <span>/ year</span></div>
+<ul class="feature-list">
+<li><strong>5% booking discount</strong> (on base package)</li>
+<li>Free birthday reminders</li>
+<li>Birthday-month, repeat-booking & festive perks</li>
+</ul>
+</div>
+<button class="btn btn-secondary select-club-btn" data-tier="Silver Paw" data-discount="0.05">Preview Silver Paw Card</button>
+</article>
+
+<article class="card">
+<div>
+<span class="pill gold">Gold Paw</span>
+<div class="card-title">Gold Paw</div>
+<div class="card-sub">Best for frequent pawty hosts & multi-pet homes</div>
+<div class="price-big">RM99 <span>/ year</span></div>
+<ul class="feature-list">
+<li><strong>10% booking discount</strong> (on base package) + <strong>free gift</strong></li>
+<li>Free birthday reminders</li>
+<li>Exclusive new themes, personalised cards & priority booking</li>
+</ul>
+</div>
+<button class="btn btn-primary select-club-btn" data-tier="Gold Paw" data-discount="0.10">Preview Gold Paw Card</button>
+</article>
+</div>
+
+<div class="grid-2">
+<!-- Digital Loyalty Card Live Preview -->
+<div class="loyalty-card" id="digitalCardPreview">
+<div>
+<div class="loyalty-top">
+<div>
+<div class="loyalty-meta">PAWTY CLUB • DIGITAL LOYALTY CARD</div>
+<div class="loyalty-pet" id="cardPetName">Mochi</div>
+<div class="loyalty-meta">Pet Parent: <span id="cardOwnerName">Aina</span> • Bday Month: <span id="cardBdayMonth">October</span></div>
+</div>
+<span class="loyalty-tier" id="cardTierBadge">Silver Paw • 5% Off</span>
+</div>
+<p class="loyalty-meta" style="margin-top:12px;" id="cardBenefitText">
+Includes 5% base-package booking discount, free birthday reminders, new theme access, personalised birthday card, repeat-booking discount & festive priority.
+</p>
+</div>
+
+<div>
+<div class="loyalty-meta" style="margin-bottom:8px;">Pawty Stamps (<span id="stampCountText">2 / 5</span> toward bonus treat perk) • ID: <span id="cardIdText">PC-2026-804</span></div>
+<div class="stamps" id="stampsContainer"></div>
+</div>
+</div>
+
+<!-- Loyalty Card Customizer -->
+<div class="card">
+<div>
+<div class="card-title">Customize Your Digital Loyalty Card</div>
+<p class="card-sub">Update your details to preview your digital card and sync your membership discount into the quote builder.</p>
+<div class="form-grid">
+<div class="field">
+<label for="clubOwnerInput">Pet Parent Name</label>
+<input type="text" id="clubOwnerInput" value="Aina" />
+</div>
+<div class="field">
+<label for="clubPetInput">Pet Name</
